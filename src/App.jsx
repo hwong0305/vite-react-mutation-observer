@@ -13,7 +13,7 @@ function App() {
       setState("osaragi");
     }
 
-    document.body.setAttribute("data-shishiba", state);
+    document.body.setAttribute("data-shishiba", state); // body is outside the react app so needs standard js API and this DOM not managed by react.
   };
 
   useEffect(() => {
@@ -36,6 +36,8 @@ function App() {
       attributeFilter: ["data-shishiba"],
     });
 
+    // was testing without the initial state and the cleanup function and it sees a memory leak.
+    // each time it renders, it starts a new observer without disconnecting previous one
     return () => observer.disconnect();
   }, []);
 
